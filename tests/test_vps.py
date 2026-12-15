@@ -317,3 +317,10 @@ def test_parse_amount_handles_commas():
     assert billing.parse_amount("1,234.50") == 1234.5
     assert billing.parse_amount(" 2,000 ") == 2000.0
     assert billing.parse_amount(99.5) == 99.5
+
+
+def test_discount_percent_uses_correct_thresholds():
+    assert billing.discount_percent(499) == 0
+    assert billing.discount_percent(500) == 5
+    assert billing.discount_percent(999) == 5
+    assert billing.discount_percent(1000) == 10

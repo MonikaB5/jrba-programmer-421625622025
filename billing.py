@@ -16,9 +16,9 @@ def parse_amount(amount):
 
 
 def discount_percent(total):
-    if total >= 500:
+    if total >= 1000:
         return 10
-    elif total >= 1000:
+    elif total >= 500:
         return 5
     return 0
 
