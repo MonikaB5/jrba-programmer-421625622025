@@ -8,7 +8,7 @@ def round_up_kg(weight):
 
 
 def chargeable_weight(actual_weight, declared_weight):
-    return min(actual_weight, declared_weight)
+    return max(actual_weight, declared_weight)
 
 
 def parse_amount(amount):

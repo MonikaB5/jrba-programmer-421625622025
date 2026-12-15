@@ -306,3 +306,8 @@ def test_round_up_kg():
     assert billing.round_up_kg(2.3) == 3
     assert billing.round_up_kg(2.0) == 2
     assert billing.round_up_kg(0.4) == 1
+
+
+def test_chargeable_weight_selects_higher_weight():
+    assert billing.chargeable_weight(3.2, 5) == 5
+    assert billing.chargeable_weight(7, 2.4) == 7
