@@ -311,3 +311,9 @@ def test_round_up_kg():
 def test_chargeable_weight_selects_higher_weight():
     assert billing.chargeable_weight(3.2, 5) == 5
     assert billing.chargeable_weight(7, 2.4) == 7
+
+
+def test_parse_amount_handles_commas():
+    assert billing.parse_amount("1,234.50") == 1234.5
+    assert billing.parse_amount(" 2,000 ") == 2000.0
+    assert billing.parse_amount(99.5) == 99.5

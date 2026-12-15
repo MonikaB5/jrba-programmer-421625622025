@@ -12,7 +12,7 @@ def chargeable_weight(actual_weight, declared_weight):
 
 
 def parse_amount(amount):
-    return float(amount)
+    return float(str(amount).replace(",", "").strip())
 
 
 def discount_percent(total):
