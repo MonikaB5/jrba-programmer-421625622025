@@ -337,3 +337,13 @@ def test_add_line_does_not_share_default_list():
     billing.add_line("Parcel C", 3, 20, lines)
     billing.add_line("Parcel D", 1, 80, lines)
     assert len(lines) == 2
+
+
+def test_invoice_total_includes_first_line():
+    lines = []
+    billing.add_line("Parcel A", 2, 100, lines)
+    billing.add_line("Parcel B", 1, 50, lines)
+    assert billing.invoice_total(lines) == 250
+    assert billing.invoice_total(
+        [{"description": "Only line", "quantity": 3, "rate": 40}]
+    ) == 120

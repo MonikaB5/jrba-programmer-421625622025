@@ -32,6 +32,6 @@ def add_line(description, quantity=1, rate=0, lines=None):
 
 def invoice_total(lines):
     total = 0
-    for line in lines[1:]:
+    for line in lines:
         total += line["quantity"] * line["rate"]
     return total
