@@ -29,7 +29,7 @@ python -m pytest
 
 ## Student and submission details
 
-- Name: Monika
+- Name: Monika B
 - Register number: 421625622025
 - GitHub repository: https://github.com/MonikaB5/jrba-programmer-421625622025
 - Green Actions run: https://github.com/MonikaB5/jrba-programmer-421625622025/actions/runs/49567593071
