@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+import billing
 from algorithms import (
     binary_search,
     build_graph,
@@ -299,3 +300,9 @@ def test_missing_file_error_returns_one(capsys, tmp_path):
     captured = capsys.readouterr()
     assert "Error: file not found" in captured.err
     assert captured.out == ""
+
+
+def test_round_up_kg():
+    assert billing.round_up_kg(2.3) == 3
+    assert billing.round_up_kg(2.0) == 2
+    assert billing.round_up_kg(0.4) == 1

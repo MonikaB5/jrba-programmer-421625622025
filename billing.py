@@ -1,8 +1,10 @@
-"""Billing helpers with six intentional bugs for Task 4."""
+"""Billing helpers for Vaigai Parcel Service."""
+
+import math
 
 
 def round_up_kg(weight):
-    return int(weight)
+    return max(1, math.ceil(weight))
 
 
 def chargeable_weight(actual_weight, declared_weight):
