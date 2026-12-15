@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="230" viewBox="0 0 800 230">
+  <rect width="800" height="230" fill="#0d1117"/>
+  <rect x="12" y="12" width="776" height="206" fill="#161b22" stroke="#30363d" rx="6"/>
+  <text x="30" y="45" fill="#7ee787" font-family="Consolas, monospace" font-size="18">PS C:\jrba-programmer&gt; python bench.py --size 1000000 --runs 3</text>
+  <text x="30" y="85" fill="#c9d1d9" font-family="Consolas, monospace" font-size="16">Searching 5 targets in 1,000,000 sorted items, 3 runs</text>
+  <text x="30" y="115" fill="#79c0ff" font-family="Consolas, monospace" font-size="16">binary_search   0.000085 seconds</text>
+  <text x="30" y="145" fill="#ffa657" font-family="Consolas, monospace" font-size="16">linear_search   0.817966 seconds</text>
+  <text x="30" y="175" fill="#d2a8ff" font-family="Consolas, monospace" font-size="16">list.index      0.233154 seconds</text>
+</svg>

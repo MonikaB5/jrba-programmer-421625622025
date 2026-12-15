@@ -27,4 +27,16 @@ python vps.py route Tiruchirappalli Madurai
 python -m pytest
 ```
 
-Student details, completed implementation and submission links will be added before final submission.
+## Student and submission details
+
+- Name: Monika
+- Register number: 421625622025
+- GitHub repository: https://github.com/MonikaB5/jrba-programmer-421625622025
+- Green Actions run: https://github.com/MonikaB5/jrba-programmer-421625622025/actions/runs/49567593071
+- Tests: 46 passing
+- Report draft: `docs/Report.md`
+- AI usage log: `docs/AI_Log.md` and `docs/AI_Log.csv`
+- Class diagram: `docs/class_diagram.drawio`
+- Demo script: `docs/Demo_Script.md`
+
+College code and the Google Drive folder link must be added when the final form is submitted.

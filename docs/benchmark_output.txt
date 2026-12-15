@@ -1,0 +1,4 @@
+Searching 5 targets in 1,000,000 sorted items, 3 runs
+binary_search   0.000085 seconds
+linear_search   0.817966 seconds
+list.index      0.233154 seconds
