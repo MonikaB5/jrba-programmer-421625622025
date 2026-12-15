@@ -11,6 +11,14 @@ from algorithms import (
     shortest_route,
     top_k_heaviest,
 )
+from models import (
+    ExpressParcel,
+    FragileParcel,
+    Hub,
+    InvalidStatusError,
+    StandardParcel,
+    make_parcel,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -136,3 +144,94 @@ def test_shortest_route_with_no_connection():
 def test_shortest_route_same_town():
     graph = build_graph(load_roads())
     assert shortest_route(graph, "Karur", "Karur") == (["Karur"], 0)
+
+
+def test_make_parcel_returns_correct_subclasses():
+    standard = make_parcel("VPS1001", "Sender", "Madurai", 2, " STANDARD ")
+    express = make_parcel("VPS1002", "Sender", "Karur", 2, "Express")
+    fragile = make_parcel("VPS1003", "Sender", "Karur", 2, "fragile")
+    assert isinstance(standard, StandardParcel)
+    assert isinstance(express, ExpressParcel)
+    assert isinstance(fragile, FragileParcel)
+    assert isinstance(fragile, StandardParcel)
+
+
+def test_make_parcel_rejects_unknown_service():
+    with pytest.raises(ValueError):
+        make_parcel("VPS1001", "Sender", "Madurai", 2, "overnight")
+
+
+def test_billable_weight_rounds_up_and_has_minimum():
+    assert make_parcel("VPS1001", "Sender", "Madurai", 2.5, "standard").billable_weight == 3
+    assert make_parcel("VPS1002", "Sender", "Madurai", 0.4, "standard").billable_weight == 1
+    assert make_parcel("VPS1003", "Sender", "Madurai", 30, "standard").billable_weight == 30
+
+
+@pytest.mark.parametrize("parcel_id", ["VP1010", "", "VPS100", "VPS10011"])
+def test_parcel_rejects_invalid_ids(parcel_id):
+    with pytest.raises(ValueError):
+        make_parcel(parcel_id, "Sender", "Madurai", 1, "standard")
+
+
+@pytest.mark.parametrize("weight", [0, -2, 31, "abc", None])
+def test_parcel_rejects_invalid_weights(weight):
+    with pytest.raises(ValueError):
+        make_parcel("VPS1001", "Sender", "Madurai", weight, "standard")
+
+
+def test_standard_charge_uses_round_up_weight():
+    assert make_parcel("VPS1001", "Sender", "Madurai", 2.5, "standard").calculate_charge() == 100
+    assert make_parcel("VPS1002", "Sender", "Madurai", 0.4, "standard").calculate_charge() == 60
+
+
+def test_express_charge_uses_round_up_weight():
+    assert make_parcel("VPS1001", "Sender", "Madurai", 0.8, "express").calculate_charge() == 90
+    assert make_parcel("VPS1002", "Sender", "Madurai", 5, "express").calculate_charge() == 210
+
+
+def test_fragile_charge_adds_surcharge_to_standard_rate():
+    assert make_parcel("VPS1001", "Sender", "Madurai", 2, "fragile").calculate_charge() == 105
+    assert make_parcel("VPS1002", "Sender", "Karur", 12, "fragile").calculate_charge() == 305
+
+
+def test_status_changes_and_rejects_unknown_status():
+    parcel = make_parcel("VPS1001", "Sender", "Madurai", 2, "standard")
+    assert parcel.status == "BOOKED"
+    assert parcel.set_status("in_transit") == "IN_TRANSIT"
+    parcel.set_status("OUT_FOR_DELIVERY")
+    parcel.set_status("delivered")
+    assert parcel.status == "DELIVERED"
+    with pytest.raises(InvalidStatusError):
+        parcel.set_status("LOST")
+
+
+def test_hub_add_get_remove_and_duplicate_handling():
+    hub = Hub()
+    parcel = make_parcel("VPS1001", "Sender", "Madurai", 2, "standard")
+    assert hub.add_parcel(parcel) is parcel
+    assert hub.get_parcel("VPS1001") is parcel
+    assert len(hub) == 1
+    with pytest.raises(ValueError):
+        hub.add_parcel(make_parcel("VPS1001", "Other", "Karur", 3, "express"))
+    assert hub.remove_parcel("VPS1001") is parcel
+    assert len(hub) == 0
+    with pytest.raises(KeyError):
+        hub.remove_parcel("VPS1001")
+
+
+def test_hub_totals_and_service_counts():
+    hub = Hub()
+    hub.add_parcel(make_parcel("VPS1001", "Sender", "Madurai", 2.5, "standard"))
+    hub.add_parcel(make_parcel("VPS1002", "Sender", "Karur", 0.8, "express"))
+    hub.add_parcel(make_parcel("VPS1003", "Sender", "Karur", 12, "fragile"))
+    assert hub.total_charge() == 495
+    assert hub.count_by_service() == {"standard": 1, "express": 1, "fragile": 1}
+
+
+def test_parcel_to_dict_contains_charge_and_status():
+    parcel = make_parcel("VPS1001", "Sender", "Madurai", 2.5, "standard")
+    data = parcel.to_dict()
+    assert data["parcel_id"] == "VPS1001"
+    assert data["billable_weight"] == 3
+    assert data["charge"] == 100
+    assert data["status"] == "BOOKED"

@@ -1,0 +1,43 @@
+<mxfile host="app.diagrams.net" modified="2026-12-15T00:00:00.000Z" agent="opencode" version="24.0.0" type="device">
+  <diagram id="vps-classes" name="VPS Classes">
+    <mxGraphModel dx="900" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="parcel" value="Parcel&#10;- parcel_id&#10;- sender&#10;- destination&#10;- weight_kg&#10;- status&#10;+ billable_weight&#10;+ calculate_charge()&#10;+ set_status(status)&#10;+ to_dict()" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="250" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="standard" value="StandardParcel&#10;BASE_CHARGE = 40&#10;RATE_PER_KG = 20&#10;+ calculate_charge()" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="270" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="express" value="ExpressParcel&#10;BASE_CHARGE = 60&#10;RATE_PER_KG = 30&#10;+ calculate_charge()" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="360" y="270" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="fragile" value="FragileParcel&#10;FRAGILE_SURCHARGE = 25&#10;+ calculate_charge()" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="450" width="250" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="hub" value="Hub&#10;- _parcels&#10;+ add_parcel(parcel)&#10;+ get_parcel(id)&#10;+ remove_parcel(id)&#10;+ total_charge()&#10;+ count_by_service()" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="360" y="450" width="250" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="invalid" value="InvalidStatusError&#10;&lt;&lt;ValueError&gt;&gt;" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="680" y="40" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-standard" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=0;html=0;" edge="1" parent="1" source="standard" target="parcel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-express" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=0;html=0;" edge="1" parent="1" source="express" target="parcel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-fragile" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=0;html=0;" edge="1" parent="1" source="fragile" target="standard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-hub" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=open;dashed=1;html=0;" edge="1" parent="1" source="hub" target="parcel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-status" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=open;dashed=1;html=0;" edge="1" parent="1" source="parcel" target="invalid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
