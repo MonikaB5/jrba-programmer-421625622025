@@ -1,1 +1,33 @@
-"""Billing helpers; the starter version with six bugs is added in Task 4."""
+"""Billing helpers with six intentional bugs for Task 4."""
+
+
+def round_up_kg(weight):
+    return int(weight)
+
+
+def chargeable_weight(actual_weight, declared_weight):
+    return min(actual_weight, declared_weight)
+
+
+def parse_amount(amount):
+    return float(amount)
+
+
+def discount_percent(total):
+    if total >= 500:
+        return 10
+    elif total >= 1000:
+        return 5
+    return 0
+
+
+def add_line(description, quantity=1, rate=0, lines=[]):
+    lines.append({"description": description, "quantity": quantity, "rate": rate})
+    return lines
+
+
+def invoice_total(lines):
+    total = 0
+    for line in lines[1:]:
+        total += line["quantity"] * line["rate"]
+    return total
