@@ -1,4 +1,5 @@
 import csv
+import json
 from pathlib import Path
 
 import pytest
@@ -19,6 +20,7 @@ from models import (
     StandardParcel,
     make_parcel,
 )
+from vps import export_report, load_bookings, main, print_route, print_summary
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -235,3 +237,65 @@ def test_parcel_to_dict_contains_charge_and_status():
     assert data["billable_weight"] == 3
     assert data["charge"] == 100
     assert data["status"] == "BOOKED"
+
+
+def test_summary_output_matches_expected(capsys):
+    hub, rejected = load_bookings(ROOT / "data" / "bookings.csv")
+    print_summary(hub, rejected)
+    assert capsys.readouterr().out == (
+        "Valid bookings: 11\n"
+        "Rejected rows: 7\n"
+        "Total charge: Rs 2085\n"
+        "By service: express=4, fragile=3, standard=4\n"
+    )
+
+
+def test_load_bookings_rejects_specific_invalid_rows():
+    hub, rejected = load_bookings(ROOT / "data" / "bookings.csv")
+    assert len(hub) == 11
+    assert len(rejected) == 7
+    rejected_ids = [row["data"].get("parcel_id") for row in rejected]
+    assert "VPS1004" in rejected_ids
+    assert "VPS1007" in rejected_ids
+    assert "VPS1009" in rejected_ids
+    assert "VP1010" in rejected_ids
+    assert "VPS1015" in rejected_ids
+    assert "VPS1017" in rejected_ids
+    assert rejected_ids.count("VPS1002") == 1
+    assert any("exceed" in row["reason"] for row in rejected)
+
+
+def test_export_report_writes_json(tmp_path):
+    hub, rejected = load_bookings(ROOT / "data" / "bookings.csv")
+    target = tmp_path / "nested" / "report.json"
+    export_report(hub, rejected, target)
+    report = json.loads(target.read_text(encoding="utf-8"))
+    assert report["summary"] == {
+        "valid_bookings": 11,
+        "rejected_rows": 7,
+        "total_charge": 2085,
+    }
+    assert len(report["valid_parcels"]) == 11
+    assert len(report["rejected_rows"]) == 7
+
+
+def test_route_output_matches_expected(capsys):
+    assert print_route("Tiruchirappalli", "Madurai") == 0
+    assert capsys.readouterr().out.strip() == (
+        "Tiruchirappalli -> Dindigul -> Madurai (165 km)"
+    )
+
+
+def test_route_with_no_connection(capsys):
+    assert print_route("Tiruchirappalli", "Rameswaram") == 0
+    assert capsys.readouterr().out.strip() == (
+        "No route found from Tiruchirappalli to Rameswaram"
+    )
+
+
+def test_missing_file_error_returns_one(capsys, tmp_path):
+    missing = tmp_path / "missing.csv"
+    assert main(["summary", str(missing)]) == 1
+    captured = capsys.readouterr()
+    assert "Error: file not found" in captured.err
+    assert captured.out == ""
