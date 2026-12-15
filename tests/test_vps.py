@@ -324,3 +324,16 @@ def test_discount_percent_uses_correct_thresholds():
     assert billing.discount_percent(500) == 5
     assert billing.discount_percent(999) == 5
     assert billing.discount_percent(1000) == 10
+
+
+def test_add_line_does_not_share_default_list():
+    first = billing.add_line("Parcel A", 1, 100)
+    second = billing.add_line("Parcel B", 2, 50)
+    assert first == [{"description": "Parcel A", "quantity": 1, "rate": 100}]
+    assert second == [{"description": "Parcel B", "quantity": 2, "rate": 50}]
+    assert first is not second
+
+    lines = []
+    billing.add_line("Parcel C", 3, 20, lines)
+    billing.add_line("Parcel D", 1, 80, lines)
+    assert len(lines) == 2

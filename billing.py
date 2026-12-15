@@ -23,7 +23,9 @@ def discount_percent(total):
     return 0
 
 
-def add_line(description, quantity=1, rate=0, lines=[]):
+def add_line(description, quantity=1, rate=0, lines=None):
+    if lines is None:
+        lines = []
     lines.append({"description": description, "quantity": quantity, "rate": rate})
     return lines
 
